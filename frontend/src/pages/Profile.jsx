@@ -202,7 +202,7 @@ const Profile = ({ theme }) => {
 
     // Try backend GET (works when route is added); localStorage already has data if uploaded before
     setResumeLoading(true);
-    api.get("/resume/get")
+    api.get("/resume/mine")
       .then(res => {
         const r = res.data?.data?.resume || res.data?.resume || res.data;
         if (r?._id || r?.resumeUrl) persistResume(r);

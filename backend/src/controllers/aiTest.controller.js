@@ -16,11 +16,20 @@ const detectRole = (data) => {
 };
 
 // ================= START =================
+
 const startTest = async (req, res) => {
   try {
     const { type } = req.body;
 
-    const resume = await Resume.findOne({ userId: req.user.id });
+    if (!["mcq", "long"].includes(type)) {
+      return res.status(400).json({
+        message: "Invalid interview type",
+      });
+    }
+
+    const resume = await Resume.findOne({
+      userId: req.user.id,
+    }).sort({ createdAt: -1 });
 
     if (!resume) {
       return res.status(400).json({
@@ -36,6 +45,13 @@ const startTest = async (req, res) => {
       role,
     );
 
+    // Don't create an interview with empty questions
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return res.status(502).json({
+        message: "AI could not generate interview questions. Please try again.",
+      });
+    }
+
     const aiTest = await AiTest.create({
       userId: req.user.id,
       type,
@@ -43,7 +59,7 @@ const startTest = async (req, res) => {
       questions,
     });
 
-    return res.json({
+    return res.status(201).json({
       interviewId: aiTest._id,
       questions: questions.map((q) => ({
         question: q.question,
@@ -51,9 +67,15 @@ const startTest = async (req, res) => {
       })),
     });
   } catch (err) {
-    res.status(500).json({ message: "Error starting interview" });
+    console.error("Start Interview Error:", err);
+
+    return res.status(500).json({
+      message: "Error starting interview",
+      error: err.message,
+    });
   }
 };
+
 
 // ================= ANSWER =================
 const submitTestAnswer = async (req, res) => {

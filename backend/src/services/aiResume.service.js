@@ -53,20 +53,20 @@ ${text}
 
   const client = groq();
   const response = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.2, // 🔥 more deterministic
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are a strict JSON generator. Always return valid JSON only.",
-        },
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
+    model: "openai/gpt-oss-120b",
+    temperature: 0.2, // 🔥 more deterministic
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are a strict JSON generator. Always return valid JSON only.",
+      },
+      {
+        role: "user",
+        content: prompt,
+      },
+    ],
+  });
 
     const content = response.choices[0]?.message?.content?.trim();
 

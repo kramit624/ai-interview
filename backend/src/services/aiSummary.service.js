@@ -52,19 +52,19 @@ IMPORTANT:
 
   const client = groq();
   const response = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.3,
-      messages: [
-        {
-          role: "system",
-          content: "You are a strict evaluator. Return only JSON.",
-        },
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
+    model: "openai/gpt-oss-120b",
+    temperature: 0.3,
+    messages: [
+      {
+        role: "system",
+        content: "You are a strict evaluator. Return only JSON.",
+      },
+      {
+        role: "user",
+        content: prompt,
+      },
+    ],
+  });
 
     const parsed = extractJSON(response.choices[0].message.content);
 

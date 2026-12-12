@@ -93,20 +93,20 @@ IMPORTANT:
 
   const client = groq();
   const response = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.5,
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are a strict JSON generator and senior interviewer. Output must be valid JSON only.",
-        },
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-    });
+    model: "openai/gpt-oss-120b",
+    temperature: 0.5,
+    messages: [
+      {
+        role: "system",
+        content:
+          "You are a strict JSON generator and senior interviewer. Output must be valid JSON only.",
+      },
+      {
+        role: "user",
+        content: prompt,
+      },
+    ],
+  });
 
     const content = response.choices[0]?.message?.content || "";
 
@@ -119,7 +119,7 @@ IMPORTANT:
     return parsed.questions;
   } catch (err) {
     console.error("AI Question Error:", err);
-    return [];
+    throw err;
   }
 };
 

@@ -59,7 +59,7 @@ const Navbar = ({ theme, toggleTheme }) => {
   const navLinks = [
     { label: "Home", to: "/" },
     { label: "Interview", to: "/interview" },
-    { label: "Developers", to: "/developers" },
+    { label: "Upcoming", to: "/developers" },
     { label: "Pricing", to: "/pricing" },
   ];
 

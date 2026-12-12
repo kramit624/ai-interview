@@ -69,10 +69,18 @@ const Interview = ({ theme }) => {
     if (cached) {
       setHasResume(true);
     } else {
-      api
-        .get("/resume/mine")
-        .then(() => setHasResume(true))
-        .catch(() => setHasResume(false));
+      
+        api
+          .get("/resume/mine")
+          .then((res) => {
+            const resume = res.data?.data?.resume;
+            setHasResume(!!resume);
+          })
+          .catch((error) => {
+            console.error("Resume check failed:", error);
+            setHasResume(false);
+          });
+
     }
   }, []);
 
@@ -94,8 +102,10 @@ const Interview = ({ theme }) => {
   }, []);
 
   const handleStart = async (id) => {
-    if (hasResume === false) {
-      navigate("/profile");
+    if (hasResume !== true) {
+      if (hasResume === false) {
+        navigate("/profile");
+      }
       return;
     }
     setStarting(id);

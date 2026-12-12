@@ -70,13 +70,13 @@ OUTPUT JSON:
 
   const client = groq();
   const res = await client.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
-      temperature: 0.3,
-      messages: [
-        { role: "system", content: "Return JSON only." },
-        { role: "user", content: prompt },
-      ],
-    });
+    model: "openai/gpt-oss-120b",
+    temperature: 0.3,
+    messages: [
+      { role: "system", content: "Return JSON only." },
+      { role: "user", content: prompt },
+    ],
+  });
 
     return extractJSON(res.choices[0].message.content);
   } catch (err) {
